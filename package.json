@@ -98,7 +98,7 @@
     "react-dom": "^18.3.1",
     "react-intl": "^6.8.9",
     "react-router-dom": "^6.30.6",
-    "semantic-release": "^25.0.9",
+    "semantic-release": "^26.0.1",
     "styled-components": "^6.6.0",
     "typescript": "^5.9.3",
     "ws": "^8.22.1"
