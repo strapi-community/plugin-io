@@ -1,3 +1,18 @@
+## [Unreleased]
+
+### Summary
+
+Security patch for the Socket.IO server stack: the plugin now requires engine.io 6.6.13 or newer and socket.io-adapter 2.5.9 or newer, which pull in ws 8.23.0 or newer. This fixes two denial-of-service advisories in Engine.IO and one in ws.
+
+### Action
+
+Update the plugin and reinstall (`npm install`), so that your lockfile picks up the new engine.io, socket.io-adapter and ws versions. No configuration or code changes are needed.
+
+### Security
+
+- `engine.io` `^6.6.13` and `socket.io-adapter` `^2.5.9` are now direct runtime dependencies. They set a floor under the versions that `socket.io` 4.8.4 resolves (`~6.6.0`, `~2.5.2`), so existing host lockfiles move off vulnerable releases: Engine.IO DoS via an unhandled upgrade error ([GHSA-v775-f652-7rv6](https://github.com/advisories/GHSA-v775-f652-7rv6)) and via memory exhaustion ([GHSA-c8pq-854x-25q2](https://github.com/advisories/GHSA-c8pq-854x-25q2)), and the ws memory exhaustion through unbounded automatic pong responses ([GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr)) in the server WebSocket path.
+- `engine.io-client` 6.6.8 (the newest release, used by `socket.io-client`) still declares `ws ~8.21.0`. The plugin uses `socket.io-client` only in the admin panel, where the browser WebSocket is used and `ws` is never loaded. A scoped override in this repository (`engine.io-client` → `ws ^8.23.0`) keeps the development and CI tree clean. npm does not apply overrides to consumers, so a host tree can still list that `ws` copy until Socket.IO raises the range.
+
 ## [6.0.4](https://github.com/strapi-community/plugin-io/compare/6.0.3...6.0.4) (2026-11-18)
 
 
