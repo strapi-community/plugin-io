@@ -62,7 +62,9 @@
     "test:cluster": "node scripts/cluster-acceptance.mjs"
   },
   "dependencies": {
+    "engine.io": "^6.6.13",
     "socket.io": "^4.8.4",
+    "socket.io-adapter": "^2.5.9",
     "socket.io-client": "^4.8.4",
     "zod": "^4.6.7"
   },
@@ -183,6 +185,9 @@
     },
     "@modelcontextprotocol/node": {
       "@hono/node-server": "^2.1.6"
+    },
+    "engine.io-client": {
+      "ws": "^8.23.0"
     }
   }
 }
