@@ -1,4 +1,10 @@
-## [Unreleased]
+## [6.0.5](https://github.com/strapi-community/plugin-io/compare/6.0.4...6.0.5) (2026-12-08)
+
+
+### Bug Fixes
+
+* **deps:** require engine.io 6.6.13 and socket.io-adapter 2.5.9 ([#134](https://github.com/strapi-community/plugin-io/issues/134)) ([d83fb2e](https://github.com/strapi-community/plugin-io/commit/d83fb2eea0d42c4ec3b557f8946f0acfcec4cba0))
+
 
 ### Summary
 
