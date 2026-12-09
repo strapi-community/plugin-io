@@ -1,9 +1,9 @@
 # Checks every pull request and push to a non-main branch: lint, formatting,
 # tests (including the multi-process suites on PostgreSQL 16), the admin
 # StrictMode tests, type check, build and package verification on the Node
-# versions Strapi 5.63 supports (plus the admin StrictMode tests against
+# versions Strapi 5.66 supports (plus the admin StrictMode tests against
 # React 19, informational), then the end-to-end suites against a scaffolded
-# Strapi 5.63 app and against
+# Strapi 5.66 app and against
 # the @strapi/strapi peer floor (5.38) with the packed plugin
 # (scripts/e2e-app.mjs).
 name: CI
@@ -117,7 +117,7 @@ jobs:
         run: npm run test:admin
 
   e2e:
-    # Scaffolds a Strapi 5.63 app (SQLite, synthetic content types from
+    # Scaffolds a Strapi 5.66 app (SQLite, synthetic content types from
     # tests/e2e/app), installs the packed plugin and runs tests/e2e: the
     # Playwright admin suite and the socket/API suite. Secrets and admin
     # passwords are generated per run and never printed. The app installs
@@ -136,7 +136,7 @@ jobs:
       fail-fast: false
       matrix:
         node: ['22', '24']
-        strapi: ['5.63.0']
+        strapi: ['5.66.0']
         include:
           - node: '22'
             strapi: '5.38.0'

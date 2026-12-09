@@ -1,3 +1,9 @@
+## [Unreleased]
+
+### Tests
+
+- CI, the end-to-end app (`scripts/e2e-app.mjs`, `tests/e2e/app/package-lock.json`) and the development tree run on Strapi 5.66.0 with Design System and icons 2.5.0 and styled-components 6.7.0. The Playwright admin suite (Settings, Monitoring, homepage widgets, read-only RBAC, 390 px and dark mode) passes unchanged on this stack. Development tooling was updated within its current majors (ESLint 10.16, eslint-config-prettier 10.2, Prettier 3.10.2, Playwright 1.65.2, ioredis 6.1.1, ws 8.23.2), and the docs site builds with Vue 3.5.47. The `zod@4.4.3` override is gone, because Strapi 5.66 pins zod 4.6.7 itself. The plugin's runtime dependencies, peer ranges and published files are unchanged, so no action is needed.
+
 ## [6.0.5](https://github.com/strapi-community/plugin-io/compare/6.0.4...6.0.5) (2026-12-08)
 
 
