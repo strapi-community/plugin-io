@@ -22,7 +22,8 @@
  *   --update-lock    Resolve the app's dependencies afresh and write the
  *                    result to tests/e2e/app/package-lock.json (run it after
  *                    changing STRAPI_VERSION, the app's pins or the plugin's
- *                    dependencies; not together with --overrides).
+ *                    dependencies; not together with --overrides). Use npm 11:
+ *                    npm 10 writes a lockfile here that its own `npm ci` rejects.
  *   --keep           Leave the app running after the tests.
  *
  * Installs are reproducible: the app installs from the committed lockfile
