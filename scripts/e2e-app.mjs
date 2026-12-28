@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Scaffolds a minimal Strapi 5.67 app (SQLite, synthetic content types from
+ * Scaffolds a minimal Strapi 5.68 app (SQLite, synthetic content types from
  * tests/e2e/app), installs the packed plugin tarball, starts it and runs the
  * end-to-end suites in tests/e2e (Playwright admin suite, socket and API
  * suite). CI runs exactly this script; run it locally the same way:
@@ -22,7 +22,8 @@
  *   --update-lock    Resolve the app's dependencies afresh and write the
  *                    result to tests/e2e/app/package-lock.json (run it after
  *                    changing STRAPI_VERSION, the app's pins or the plugin's
- *                    dependencies; not together with --overrides).
+ *                    dependencies; not together with --overrides). Use npm 11:
+ *                    npm 10 writes a lockfile here that its own `npm ci` rejects.
  *   --keep           Leave the app running after the tests.
  *
  * Installs are reproducible: the app installs from the committed lockfile
@@ -45,7 +46,7 @@ import { parseArgs } from 'node:util';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const RESERVED_PORTS = new Set([1337, 1338, 1340, 1345, 1351, 1352, 1353, 1354]);
-const STRAPI_VERSION = '5.67.0';
+const STRAPI_VERSION = '5.68.0';
 
 const { values: args } = parseArgs({
   options: {
