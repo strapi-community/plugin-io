@@ -42,7 +42,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '22'
+          node-version: '26' # semantic-release 26 needs Node.js 26.13 or newer
           registry-url: https://registry.npmjs.org
           package-manager-cache: false
       - name: Install OIDC-capable npm CLI
