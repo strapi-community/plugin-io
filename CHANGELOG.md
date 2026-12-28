@@ -1,4 +1,9 @@
-## [Unreleased]
+## [6.0.6](https://github.com/strapi-community/plugin-io/compare/6.0.5...6.0.6) (2026-12-28)
+
+### Bug Fixes
+
+* **compat:** support Strapi 5.68 and update dependencies ([#148](https://github.com/strapi-community/plugin-io/issues/148)) ([508ca81](https://github.com/strapi-community/plugin-io/commit/508ca81b57b24cfe940d0760bacbca0ac7dee206))
+
 
 ### Summary
 
